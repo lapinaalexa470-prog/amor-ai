@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amor AI 💗</title>
+<style>
+body{margin:0;background:#fff0f6;color:#70284b;font-family:Arial,sans-serif}
+header{text-align:center;background:linear-gradient(135deg,#ff80ad,#e8a4ff);color:white;padding:28px 12px;border-radius:0 0 28px 28px}
+main{max-width:480px;margin:auto;padding:16px}
+.card{background:white;border-radius:22px;padding:18px;margin:16px 0;box-shadow:0 4px 16px #e9a1c533}
+input,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #f3bfd8;border-radius:12px;margin:8px 0;font-size:16px}
+button{background:#f06ca3;color:white;border:0;border-radius:13px;padding:13px;font-size:15px}
+.msg{background:#fff0f6;padding:10px;border-radius:12px;margin:8px 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><h1>Amor AI 💗</h1><p>Твоя история начинается здесь</p></header>
+<main>
+<section class="card">
+<h2>✨ Мой персонаж</h2>
+<input id="name" placeholder="Имя персонажа">
+<textarea id="desc" placeholder="Характер и ваша история"></textarea>
+<button onclick="save()">Сохранить персонажа</button>
+<p id="status"></p>
+</section>
+<section class="card">
+<h2>💌 Наш чат</h2>
+<div id="chat"></div>
+<input id="text" placeholder="Напиши сообщение">
+<button onclick="send()">Добавить сообщение</button>
+<p style="font-size:12px">Демонстрационная версия: ответы настоящего ИИ пока не подключены.</p>
+</section>
+<section class="card">
+<h2>🌸 Тарифы</h2>
+<p>Free — 100 сообщений в день</p>
+<p>Premium — 4,99 €/мес. · 500 сообщений в день</p>
+<p>VIP — 9,99 €/мес. · без дневного лимита</p>
+</section>
+</main>
+<script>
+function save(){
+localStorage.setItem('amorName',document.getElementById('name').value);
+localStorage.setItem('amorDesc',document.getElementById('desc').value);
+document.getElementById('status').textContent='Персонаж сохранён 💗';
+}
+let history=JSON.parse(localStorage.getItem('amorChat')||'[]');
+function draw(){
+document.getElementById('chat').innerHTML='';
+history.forEach(t=>{
+let d=document.createElement('div');d.className='msg';d.textContent=t;
+document.getElementById('chat').appendChild(d);
+});
+}
+function send(){
+let i=document.getElementById('text');
+if(!i.value.trim())return;
+history.push('Ты: '+i.value.trim());
+localStorage.setItem('amorChat',JSON.stringify(history));
+i.value='';draw();
+}
+document.getElementById('name').value=localStorage.getItem('amorName')||'';
+document.getElementById('desc').value=localStorage.getItem('amorDesc')||'';
+draw();
+</script>
+</body>
+</html>
